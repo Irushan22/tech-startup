@@ -205,12 +205,13 @@ export default function ContactSection() {
                 <div className="space-y-5">
                   {/* Name */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/40 mb-2">
+                    <label htmlFor="contact-name" className="block text-xs font-bold uppercase tracking-wider text-white/40 mb-2">
                       Your Name
                     </label>
                     <input
                       required
                       type="text"
+                      id="contact-name"
                       name="name"
                       value={formData.name}
                       onChange={handleChange}
@@ -226,12 +227,13 @@ export default function ContactSection() {
 
                   {/* Email */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/40 mb-2">
+                    <label htmlFor="contact-email" className="block text-xs font-bold uppercase tracking-wider text-white/40 mb-2">
                       Email Address
                     </label>
                     <input
                       required
                       type="email"
+                      id="contact-email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
@@ -247,11 +249,12 @@ export default function ContactSection() {
 
                   {/* Company */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/40 mb-2">
+                    <label htmlFor="contact-company" className="block text-xs font-bold uppercase tracking-wider text-white/40 mb-2">
                       Company
                     </label>
                     <input
                       type="text"
+                      id="contact-company"
                       name="company"
                       value={formData.company}
                       onChange={handleChange}
@@ -267,11 +270,12 @@ export default function ContactSection() {
 
                   {/* Message */}
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-white/40 mb-2">
+                    <label htmlFor="contact-message" className="block text-xs font-bold uppercase tracking-wider text-white/40 mb-2">
                       Message
                     </label>
                     <textarea
                       required
+                      id="contact-message"
                       name="message"
                       value={formData.message}
                       onChange={handleChange}

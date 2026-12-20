@@ -56,6 +56,10 @@ export const social = {
 /*  SEO METADATA                                                              */
 /* ========================================================================== */
 
+/** Public site URL. Set NEXT_PUBLIC_SITE_URL in production (e.g. https://yourdomain.com). */
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+
 export const seo = {
   title: "SKYLIS — Web Development & Digital Solutions",
   description:
@@ -80,12 +84,11 @@ export type NavItem = {
 };
 
 export const navItems: NavItem[] = [
-  { label: "Home", href: "#" },
-  { label: "Services", href: "#services" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "About", href: "#about" },
-  { label: "Blog", href: "#blog" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "Services", href: "/#services" },
+  { label: "Portfolio", href: "/#portfolio" },
+  { label: "About", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 /* ========================================================================== */
@@ -99,8 +102,8 @@ export const hero = {
   headlineLine3: "Presence",
   subtitle:
     "We craft data-driven digital marketing strategies that amplify your brand, engage audiences, and drive measurable growth for your business.",
-  primaryCta: { label: "Start Your Campaign", href: "#contact" },
-  secondaryCta: { label: "View Our Work", href: "#portfolio" },
+  primaryCta: { label: "Start Your Campaign", href: "/#contact" },
+  secondaryCta: { label: "View Our Work", href: "/#portfolio" },
   image:
     "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=75",
   imageAlt: "Marketing team collaborating on strategy",
@@ -547,24 +550,20 @@ export const contactSection = {
 
 export const footerLinks = {
   services: [
-    { label: "SEO Strategy", href: "#" },
-    { label: "Performance Marketing", href: "#" },
-    { label: "Brand Identity", href: "#" },
-    { label: "Web Development", href: "#" },
-    { label: "Content Marketing", href: "#" },
-    { label: "Conversion Optimization", href: "#" },
+    { label: "SEO Strategy", href: "/#services" },
+    { label: "Performance Marketing", href: "/#services" },
+    { label: "Brand Identity", href: "/#services" },
+    { label: "Web Development", href: "/#services" },
+    { label: "Content Marketing", href: "/#services" },
+    { label: "Conversion Optimization", href: "/#services" },
   ],
   company: [
-    { label: "About Us", href: "#about" },
-    { label: "Our Work", href: "#portfolio" },
-    { label: "Careers", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "Contact", href: "#contact" },
+    { label: "About Us", href: "/#about" },
+    { label: "Our Work", href: "/#portfolio" },
+    { label: "Contact", href: "/#contact" },
   ],
   resources: [
-    { label: "Case Studies", href: "#portfolio" },
-    { label: "Free Audit", href: "#" },
-    { label: "ROI Calculator", href: "#" },
+    { label: "Case Studies", href: "/#portfolio" },
     { label: "Privacy Policy", href: "/privacy" },
     { label: "Terms of Service", href: "/terms" },
   ],

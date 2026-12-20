@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { navItems, brand, contact, social } from "../config/siteData";
 
 export default function Navbar() {
@@ -10,6 +11,8 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
+  const isActive = (href: string) =>
+    href === "/" ? activeSection === "" : href === `/#${activeSection}`;
   const dropdownTimeout = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -18,7 +21,7 @@ export default function Navbar() {
 
       // Scroll Spy Logic
       const sections = navItems
-        .map((item) => item.href.substring(1))
+        .map((item) => item.href.split("#")[1] ?? "")
         .filter((id) => id !== "");
 
       let current = "";
@@ -172,12 +175,12 @@ export default function Navbar() {
                   aria-haspopup={!!item.children}
                   aria-expanded={openDropdown === item.label}
                   aria-current={
-                    (item.href === "#" && activeSection === "") || item.href === `#${activeSection}`
+                    isActive(item.href)
                       ? "page"
                       : undefined
                   }
                   className={`group relative flex items-center gap-1 text-[13px] font-semibold uppercase tracking-widest transition-colors duration-300 ${
-                    (item.href === "#" && activeSection === "") || item.href === `#${activeSection}`
+                    isActive(item.href)
                       ? "text-brand-navy"
                       : "text-text-nav-inactive"
                   } hover:text-brand-navy`}
@@ -197,7 +200,7 @@ export default function Navbar() {
                   )}
                   <span
                     className={`absolute -bottom-1 left-0 h-[2px] transition-all duration-300 group-hover:w-full ${
-                      (item.href === "#" && activeSection === "") || item.href === `#${activeSection}`
+                      isActive(item.href)
                         ? "w-full"
                         : "w-0"
                     }`}
@@ -264,21 +267,21 @@ export default function Navbar() {
             ))}
 
             {/* CTA Button */}
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="bg-brand-navy hover:bg-brand-blue hover:shadow-[0_6px_28px_rgba(42,90,140,0.4)] px-8 py-2.5 text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5"
               style={{
                 clipPath: "polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)",
               }}
             >
               Get Started
-            </a>
+            </Link>
           </div>
         </div>
 
         {/* Logo — sits on the left, vertically centered across both bars */}
         <div className={`mx-auto flex max-w-7xl items-center px-6 lg:px-8 transition-all duration-500 ease-in-out ${scrolled ? "py-[14px]" : "py-5"}`}>
-          <a href="#" className="relative flex items-center">
+          <Link href="/" aria-label={`${brand.name} home`} className="relative flex items-center">
             <Image
               src={brand.logoSrc}
               alt={brand.name}
@@ -286,7 +289,7 @@ export default function Navbar() {
               height={brand.logoHeight}
               className={`w-auto transition-all duration-300 ease-out ${scrolled ? "h-8" : "h-9"}`}
             />
-          </a>
+          </Link>
         </div>
 
         {/* Mobile Hamburger (Touch target >= 44x44px) */}
@@ -387,8 +390,8 @@ export default function Navbar() {
               )}
             </div>
           ))}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             onClick={() => setMenuOpen(false)}
             className="mt-4 px-12 py-4 text-lg font-bold uppercase tracking-wider"
             style={{
@@ -401,7 +404,7 @@ export default function Navbar() {
             }}
           >
             Get Started
-          </a>
+          </Link>
 
           {/* Social icons in mobile menu */}
           <div className="mt-4 flex items-center gap-4">
