@@ -200,7 +200,21 @@ export default function ServicesSection() {
               </ul>
 
               {/* Call to Action */}
-              <div className="mt-10 pt-6 border-t border-gray-100 flex justify-end">
+              <div className="mt-10 pt-6 border-t border-gray-100 flex flex-wrap justify-end gap-3">
+                {selectedService.link && (
+                  <a
+                    href={selectedService.link.href}
+                    onClick={() => setSelectedService(null)}
+                    className="inline-flex items-center justify-center gap-2 px-8 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-navy/5"
+                    style={{
+                      background: "var(--btn-secondary-bg)",
+                      color: "var(--btn-secondary-text)",
+                      border: "1px solid var(--btn-secondary-border)",
+                    }}
+                  >
+                    {selectedService.link.label}
+                  </a>
+                )}
                 <a
                   href="#contact"
                   onClick={() => setSelectedService(null)}

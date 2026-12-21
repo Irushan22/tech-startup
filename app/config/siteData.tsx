@@ -12,16 +12,14 @@ import type { JSX } from "react";
 
 export const brand = {
   /** Company / product name (used in title, footer, navbar logo alt) */
-  name: "SKYLIS",
+  name: "Skyleys",
   /** Short tagline used in footer paragraph and meta description */
   tagline:
     "A full-service digital marketing agency engineering data-driven growth for ambitious brands worldwide.",
-  /** Footer-rendered split (text BEFORE the highlight + AFTER) */
-  logoSplit: { strong: "SKY", muted: "LIS" },
-  /** Logo image path (in /public). Replace logo.png with your own asset. */
-  logoSrc: "/logo.png",
-  logoWidth: 140,
-  logoHeight: 36,
+  /** Logo (wordmark only) path in /public */
+  logoTextSrc: "/skyleys-text-ky.svg", // trial: K+Y joined. Original: "/skyleys-text.svg" (width 2317)
+  logoTextWidth: 2182,
+  logoTextHeight: 426,
 };
 
 /* ========================================================================== */
@@ -29,15 +27,16 @@ export const brand = {
 /* ========================================================================== */
 
 export const contact = {
-  email: "hello@example.com",
-  phone: "+1 (555) 123-4567",
-  address: "123 Innovation Drive, San Francisco",
+  email: "info@skyleys.com",
+  phone: "+94 71 572 0948",
+  /** Street address. Left empty for now: the "Visit Us" row is hidden while this is "". Fill in to show it again. */
+  address: "",
   /**
    * WhatsApp number in international format WITHOUT the "+" symbol.
    * Used to build https://wa.me/<number>?text=... deep links.
    * Replace with your business WhatsApp number.
    */
-  whatsappNumber: "15551234567",
+  whatsappNumber: "94715720948",
 };
 
 /* ========================================================================== */
@@ -61,7 +60,7 @@ export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export const seo = {
-  title: "SKYLIS — Web Development & Digital Solutions",
+  title: "Skyleys — Web Development & Digital Solutions",
   description:
     "From custom web apps to enterprise CMS solutions — we craft high-performance digital experiences that drive growth for your business.",
   keywords: [
@@ -81,13 +80,17 @@ export type NavItem = {
   label: string;
   href: string;
   children?: { label: string; href: string }[];
+  /** Extra classes for the DESKTOP bar item only (the mobile menu always lists every item).
+   *  Use to hide an item on narrower desktops where the bar would run into the logo. */
+  desktopClassName?: string;
 };
 
 export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/#services" },
-  { label: "Portfolio", href: "/#portfolio" },
   { label: "About", href: "/#about" },
+  { label: "Services", href: "/#services" },
+  { label: "AI Solutions", href: "/#ai-solutions", desktopClassName: "hidden min-[1100px]:block" },
+  { label: "Portfolio", href: "/#portfolio" },
   { label: "Contact", href: "/#contact" },
 ];
 
@@ -124,7 +127,7 @@ export const about = {
   headlineLine2Prefix: "We build",
   headlineHighlight: "brands.",
   paragraphs: [
-    "Based at the intersection of creativity and data, SKYLIS is a full-service digital marketing agency dedicated to empowering businesses. We understand that in today's saturated digital landscape, generalized strategies fall flat.",
+    "Based at the intersection of creativity and data, Skyleys is a full-service digital marketing agency dedicated to empowering businesses. We understand that in today's saturated digital landscape, generalized strategies fall flat.",
     "That’s why we craft bespoke, laser-focused solutions tailored precisely to your brand’s DNA and your audience’s behavior. From technical SEO frameworks to immersive content campaigns, we engineer growth systems that scale.",
   ],
   values: [
@@ -147,6 +150,8 @@ export type Service = {
   icon: JSX.Element;
   num: string;
   details: string[];
+  /** Optional secondary button in the popup (e.g. jump to a related section). */
+  link?: { label: string; href: string };
 };
 
 export const servicesEyebrow = "Our Capabilities";
@@ -220,6 +225,23 @@ export const services: Service[] = [
     ],
   },
   {
+    title: "App Development",
+    desc: "Mobile and web apps designed around your users, from first prototype through launch and ongoing support.",
+    icon: (
+      <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <rect x="7" y="2.5" width="10" height="19" rx="2" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M11 18.5h2" />
+      </svg>
+    ),
+    num: "05",
+    details: [
+      "iOS & Android App Development",
+      "Web Apps & Progressive Web Apps",
+      "UI/UX Design & Prototyping",
+      "API Integrations, Launch & Support",
+    ],
+  },
+  {
     title: "Content Marketing",
     desc: "Engaging, authoritative content that builds trust, nurtures leads, and establishes your brand as an industry leader.",
     icon: (
@@ -227,7 +249,7 @@ export const services: Service[] = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
       </svg>
     ),
-    num: "05",
+    num: "06",
     details: [
       "Editorial Calendar & Content Strategy",
       "Long-form SEO Articles & Blog Posts",
@@ -243,12 +265,305 @@ export const services: Service[] = [
         <path strokeLinecap="round" strokeLinejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
       </svg>
     ),
-    num: "06",
+    num: "07",
     details: [
       "Heatmap & User Session Analysis",
       "Multivariate Landing Page Testing",
       "Checkout Funnel Streamlining",
       "Conversion Copywriting Refinements",
+    ],
+  },
+  {
+    title: "AI Solutions",
+    desc: "Practical AI services, from getting found in AI search to chatbots, automation and content, built around your goals.",
+    icon: (
+      <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M10 4l1.6 4.4L16 10l-4.4 1.6L10 16l-1.6-4.4L4 10l4.4-1.6zM18 14l.8 2.2L21 17l-2.2.8L18 20l-.8-2.2L15 17l2.2-.8z" />
+      </svg>
+    ),
+    num: "08",
+    details: [
+      "AI Search Optimization (GEO/AEO)",
+      "Custom AI Chatbots & Voice Agents",
+      "Workflow & Sales Automation",
+      "AI Content, Ad Creative & Video",
+    ],
+    link: { label: "Explore AI Solutions", href: "#ai-solutions" },
+  },
+];
+
+/* ========================================================================== */
+/*  AI SOLUTIONS                                                              */
+/* ========================================================================== */
+
+export type AIServiceCategory = {
+  /** Stable id — AIService.category must match one of these. */
+  id: string;
+  /** Tab label. */
+  label: string;
+  /** One-line summary shown above the cards for the active tab. */
+  blurb: string;
+};
+
+export type AIService = {
+  title: string;
+  desc: string;
+  icon: JSX.Element;
+  /** Must match an `aiCategories` id. */
+  category: string;
+  /** Three short capability bullets. */
+  details: string[];
+};
+
+export const aiEyebrow = "AI Solutions";
+export const aiHeadlineLine1 = "Practical AI That Puts ";
+export const aiHeadlineHighlight = "Your Business Ahead";
+export const aiSubtitle =
+  "From getting found in AI search to automating the busywork, we build AI services around your goals and keep a human in the loop.";
+export const aiCta = {
+  text: "Not sure where AI fits in your business? Let's work it out together.",
+  label: "Get in Touch",
+  href: "/#contact",
+};
+
+export const aiCategories: AIServiceCategory[] = [
+  { id: "search", label: "Be Found in AI Search", blurb: "Customers now ask AI assistants before they search. Make sure your brand is the answer." },
+  { id: "build", label: "Build AI Into Your Site", blurb: "Give your website and phone line assistants that work around the clock." },
+  { id: "automate", label: "Automate Your Workflow", blurb: "Connect your tools so leads, follow-ups and reports run without manual effort." },
+  { id: "create", label: "Create at Scale", blurb: "Produce on-brand content, ads and video faster, with people still in charge of quality." },
+  { id: "decide", label: "Decide with Data", blurb: "Turn your data into forecasts, personalization and a clear plan for adopting AI." },
+];
+
+const aiIconProps = { className: "h-7 w-7", fill: "none", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+export const aiServices: AIService[] = [
+  {
+    title: "AI Search Optimization",
+    desc: "Get your brand cited when customers ask ChatGPT, Gemini, Perplexity and Google AI Overviews.",
+    category: "search",
+    icon: (
+      <svg {...aiIconProps}>
+        <circle cx="11" cy="11" r="6.5" />
+        <path d="M15.8 15.8L20.5 20.5" />
+        <path d="M11 8l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" />
+      </svg>
+    ),
+    details: [
+      "Entity & structured-data optimization",
+      "Answer-ready content built to be cited",
+      "Prompt mapping & competitor gap analysis",
+    ],
+  },
+  {
+    title: "AI Brand Visibility Monitoring",
+    desc: "See what AI tools say about your brand, how often you appear against competitors, and fix what they get wrong.",
+    category: "search",
+    icon: (
+      <svg {...aiIconProps}>
+        <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+        <circle cx="12" cy="12" r="3" />
+      </svg>
+    ),
+    details: [
+      "Share-of-voice tracking across AI platforms",
+      "Sentiment & accuracy monitoring",
+      "Monthly visibility reports with fixes",
+    ],
+  },
+  {
+    title: "Custom AI Chatbots",
+    desc: "A 24/7 assistant trained on your own content that answers questions and captures qualified leads.",
+    category: "build",
+    icon: (
+      <svg {...aiIconProps}>
+        <path d="M5 4.5h14a1 1 0 011 1v9a1 1 0 01-1 1h-8l-4 4v-4H5a1 1 0 01-1-1v-9a1 1 0 011-1z" />
+        <path d="M8.5 10h.01M12 10h.01M15.5 10h.01" strokeWidth={2.5} />
+      </svg>
+    ),
+    details: [
+      "Trained on your site, FAQs & documents",
+      "Lead capture with live-agent handoff",
+      "Web, WhatsApp & Messenger deployment",
+    ],
+  },
+  {
+    title: "AI Voice Agents",
+    desc: "Voice assistants that answer calls, qualify callers and book appointments around the clock.",
+    category: "build",
+    icon: (
+      <svg {...aiIconProps}>
+        <rect x="9" y="3" width="6" height="11" rx="3" />
+        <path d="M5 11a7 7 0 0014 0M12 18v3" />
+      </svg>
+    ),
+    details: [
+      "Natural-sounding inbound call handling",
+      "Appointment booking & calendar sync",
+      "Call summaries sent to your CRM",
+    ],
+  },
+  {
+    title: "AI-Powered Web Features",
+    desc: "Smart search, recommendations and instant quote tools that make your website work harder.",
+    category: "build",
+    icon: (
+      <svg {...aiIconProps}>
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M3 9h18" />
+        <path d="M12 11.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" />
+      </svg>
+    ),
+    details: [
+      "AI site search that understands intent",
+      "Product & content recommendations",
+      "Instant quote & smart-form tools",
+    ],
+  },
+  {
+    title: "AI Workflow Automation",
+    desc: "Remove repetitive tasks by connecting your tools with automations that run on their own.",
+    category: "automate",
+    icon: (
+      <svg {...aiIconProps}>
+        <circle cx="5" cy="6" r="2" />
+        <circle cx="5" cy="18" r="2" />
+        <circle cx="19" cy="12" r="2" />
+        <path d="M7 6c4 0 5 6 10 6M7 18c4 0 5-6 10-6" />
+      </svg>
+    ),
+    details: [
+      "Lead routing & CRM follow-ups",
+      "Email & WhatsApp nurture sequences",
+      "Automated weekly reporting",
+    ],
+  },
+  {
+    title: "AI Lead Qualification",
+    desc: "Respond to every lead instantly, score it, and book meetings with the ones worth your time.",
+    category: "automate",
+    icon: (
+      <svg {...aiIconProps}>
+        <path d="M3 5h18l-7 8v6l-4-2v-4z" />
+      </svg>
+    ),
+    details: [
+      "Instant lead response & scoring",
+      "Automated meeting scheduling",
+      "Sales-ready lead summaries",
+    ],
+  },
+  {
+    title: "Custom AI Agents",
+    desc: "Task-focused agents that work across your tools to handle research, admin and customer requests.",
+    category: "automate",
+    icon: (
+      <svg {...aiIconProps}>
+        <rect x="5" y="8" width="14" height="11" rx="2" />
+        <path d="M12 8V5M3 12v3M21 12v3M9.5 13h.01M14.5 13h.01M9.5 16.5h5" />
+        <circle cx="12" cy="4" r="1" />
+      </svg>
+    ),
+    details: [
+      "Connected to your CRM, inbox & documents",
+      "Human approval for important actions",
+      "Monitoring, logging & guardrails",
+    ],
+  },
+  {
+    title: "AI Content at Scale",
+    desc: "On-brand blog, social and email content produced faster and always edited by a human.",
+    category: "create",
+    icon: (
+      <svg {...aiIconProps}>
+        <path d="M6 3h8l4 4v14H6z" />
+        <path d="M14 3v4h4M9 12h6M9 15h6M9 18h3" />
+      </svg>
+    ),
+    details: [
+      "Brand-voice guidelines & prompt libraries",
+      "Human editing & fact-checking",
+      "Multilingual content versions",
+    ],
+  },
+  {
+    title: "AI Ad Creative & Testing",
+    desc: "Generate and test many ad and image variants to find the creative that actually converts.",
+    category: "create",
+    icon: (
+      <svg {...aiIconProps}>
+        <rect x="3" y="8" width="12" height="12" rx="1.5" />
+        <path d="M9 8V5.5A1.5 1.5 0 0110.5 4h8A1.5 1.5 0 0120 5.5v8a1.5 1.5 0 01-1.5 1.5H15" />
+      </svg>
+    ),
+    details: [
+      "Rapid creative variant production",
+      "Structured A/B & multivariate testing",
+      "Creative performance insights",
+    ],
+  },
+  {
+    title: "AI Video & Avatar Content",
+    desc: "Short videos, explainers and multilingual dubbing without the cost and lead time of traditional production.",
+    category: "create",
+    icon: (
+      <svg {...aiIconProps}>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M10.5 9.5l4 2.5-4 2.5z" />
+      </svg>
+    ),
+    details: [
+      "Explainer & social short-form video",
+      "AI presenters & voiceovers",
+      "Multilingual dubbing & subtitles",
+    ],
+  },
+  {
+    title: "Predictive Analytics & AI Reporting",
+    desc: "Forecast budget, customer lifetime value and churn, and ask your dashboards questions in plain language.",
+    category: "decide",
+    icon: (
+      <svg {...aiIconProps}>
+        <path d="M4 4v16h16" />
+        <path d="M7 15l4-4 3 3 5-6M15 8h4v4" />
+      </svg>
+    ),
+    details: [
+      "Forecasting & budget modeling",
+      "Customer lifetime value & churn prediction",
+      "Natural-language dashboards",
+    ],
+  },
+  {
+    title: "AI Personalization",
+    desc: "Show each visitor segment the content, offers and emails most relevant to them.",
+    category: "decide",
+    icon: (
+      <svg {...aiIconProps}>
+        <circle cx="10" cy="8" r="3.5" />
+        <path d="M3.5 20a6.5 6.5 0 0113 0" />
+        <path d="M18.5 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" />
+      </svg>
+    ),
+    details: [
+      "Audience segmentation",
+      "Dynamic website & email content",
+      "Personalization testing & measurement",
+    ],
+  },
+  {
+    title: "AI Readiness Audit & Training",
+    desc: "Find where AI fits in your business, with a clear roadmap, team training and responsible-use guidelines.",
+    category: "decide",
+    icon: (
+      <svg {...aiIconProps}>
+        <rect x="6" y="4" width="12" height="17" rx="2" />
+        <path d="M9.5 4V3h5v1M9 13l2 2 4-4" />
+      </svg>
+    ),
+    details: [
+      "AI opportunity audit & roadmap",
+      "Team workshops & training",
+      "Privacy & governance guidance",
     ],
   },
 ];
@@ -487,7 +802,8 @@ export type Testimonial = {
   quote: string;
   author: string;
   role: string;
-  image: string;
+  /** Optional photo URL. Leave it out to show the placeholder avatar. */
+  image?: string;
 };
 
 export const testimonialsEyebrow = "Client Success";
@@ -497,38 +813,33 @@ export const testimonialsHeadlineHighlight = "Word For It";
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "SKYLIS didn't just rebuild our website; they re-engineered our entire digital acquisition channel. We saw a 300% increase in qualified leads within the first quarter.",
+      "Skyleys didn't just rebuild our website; they re-engineered our entire digital acquisition channel. We saw a 300% increase in qualified leads within the first quarter.",
     author: "Sarah Jenkins",
     role: "CMO, FinTech Innovators",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80",
   },
   {
     quote:
       "The level of strategic depth and technical execution is unmatched. Their SEO and content framework directly contributed to our $4M organic revenue run rate.",
     author: "Marcus Chen",
     role: "Founder, EcoBrand Global",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80",
   },
   {
     quote:
       "A true extension of our internal team. They took the time to understand our complex SaaS product and translated it into messaging that actually converts.",
     author: "Elena Rodriguez",
     role: "VP Marketing, Nova Software",
-    image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&q=80",
   },
   {
     quote:
       "Their data-driven approach helped us reduce our CPA by 60% while tripling our conversion rate. The ROI speaks for itself.",
     author: "David Park",
     role: "Head of Growth, CloudSync",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80",
   },
   {
     quote:
-      "From brand refresh to performance marketing, SKYLIS delivered end-to-end with precision. Our pipeline has never looked healthier.",
+      "From brand refresh to performance marketing, Skyleys delivered end-to-end with precision. Our pipeline has never looked healthier.",
     author: "Amira Hassan",
     role: "CEO, NexaHealth",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&q=80",
   },
 ];
 
@@ -554,8 +865,10 @@ export const footerLinks = {
     { label: "Performance Marketing", href: "/#services" },
     { label: "Brand Identity", href: "/#services" },
     { label: "Web Development", href: "/#services" },
+    { label: "App Development", href: "/#services" },
     { label: "Content Marketing", href: "/#services" },
     { label: "Conversion Optimization", href: "/#services" },
+    { label: "AI Solutions", href: "/#ai-solutions" },
   ],
   company: [
     { label: "About Us", href: "/#about" },

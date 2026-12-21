@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   brand,
   social,
@@ -27,12 +28,15 @@ export default function FooterSection() {
           
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <h3
-              className="text-2xl font-extrabold text-white mb-4"
-              style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
-            >
-              {brand.logoSplit.strong}<span className="text-white/40">{brand.logoSplit.muted}</span>
-            </h3>
+            <div className="mb-4">
+              <Image
+                src={brand.logoTextSrc}
+                alt={brand.name}
+                width={brand.logoTextWidth}
+                height={brand.logoTextHeight}
+                className="h-8 w-auto brightness-0 invert"
+              />
+            </div>
             <p className="text-sm leading-relaxed text-white/40 max-w-sm mb-8">
               {brand.tagline}
             </p>

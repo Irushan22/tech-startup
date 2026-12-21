@@ -149,7 +149,7 @@ export default function Navbar() {
             {navItems.map((item) => (
               <div
                 key={item.label}
-                className="relative"
+                className={`relative ${item.desktopClassName ?? ""}`}
                 onMouseEnter={() => handleNavItemEnter(item.label, !!item.children)}
                 onMouseLeave={handleMouseLeave}
               >
@@ -279,15 +279,20 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Logo — sits on the left, vertically centered across both bars */}
-        <div className={`mx-auto flex max-w-7xl items-center px-6 lg:px-8 transition-all duration-500 ease-in-out ${scrolled ? "py-[14px]" : "py-5"}`}>
-          <Link href="/" aria-label={`${brand.name} home`} className="relative flex items-center">
+        {/* Logo — centred (both ways) in the white block left of the angled navy bars.
+            That block is the left 22% of the bar (the bars are 78% wide) plus the angled edge
+            (~15px at mid-height, ~9px when scrolled). On mobile it stays left-aligned. */}
+        <div
+          className={`pointer-events-none absolute inset-y-0 left-0 flex items-center px-6 md:justify-center md:px-0 transition-all duration-500 ease-in-out ${scrolled ? "md:w-[calc(22%_+_9px)]" : "md:w-[calc(22%_+_15px)]"}`}
+        >
+          <Link href="/" aria-label={`${brand.name} home`} className="pointer-events-auto relative flex items-center">
             <Image
-              src={brand.logoSrc}
+              src={brand.logoTextSrc}
               alt={brand.name}
-              width={brand.logoWidth}
-              height={brand.logoHeight}
-              className={`w-auto transition-all duration-300 ease-out ${scrolled ? "h-8" : "h-9"}`}
+              width={brand.logoTextWidth}
+              height={brand.logoTextHeight}
+              priority
+              className={`w-auto transition-all duration-300 ease-out ${scrolled ? "h-6" : "h-7"}`}
             />
           </Link>
         </div>

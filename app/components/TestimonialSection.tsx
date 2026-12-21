@@ -105,13 +105,28 @@ export default function TestimonialSection() {
 
                     {/* Author */}
                     <div className="flex items-center gap-4">
-                      <div className="relative h-12 w-12 rounded-full overflow-hidden flex-shrink-0 border-2 border-white/20">
-                        <Image
-                          src={testimonial.image}
-                          alt={testimonial.author}
-                          fill
-                          className="object-cover"
-                        />
+                      <div className={`relative flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border-2 ${
+                        testimonial.image
+                          ? "border-white/20"
+                          : isActive
+                            ? "border-white/20 bg-white/15 text-white/70"
+                            : "border-brand-navy/10 bg-brand-navy/10 text-brand-navy/50"
+                      }`}>
+                        {testimonial.image ? (
+                          <Image
+                            src={testimonial.image}
+                            alt={testimonial.author}
+                            fill
+                            sizes="48px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          /* Placeholder avatar: generic person silhouette */
+                          <svg className="h-7 w-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <circle cx="12" cy="8.5" r="4" />
+                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" />
+                          </svg>
+                        )}
                       </div>
                       <div>
                         <h4
