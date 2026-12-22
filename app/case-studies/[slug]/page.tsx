@@ -102,7 +102,7 @@ export default async function CaseStudyPage(
         <section className="border-b border-[color:var(--border-subtle)] bg-white">
           <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-6 px-6 py-10 lg:grid-cols-4 lg:px-8">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-brand-blue">Client</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-brand-blue">Type</p>
               <p className="mt-2 text-base font-bold text-brand-navy-dark">{project.client}</p>
             </div>
             <div>
@@ -188,7 +188,7 @@ export default async function CaseStudyPage(
               <div className="mb-3 flex items-center justify-center gap-4">
                 <span className="h-0.5 w-12" style={{ background: "rgba(255,255,255,0.4)" }} />
                 <span className="text-xs font-bold uppercase tracking-widest text-white/60">
-                  The Results
+                  What We Deliver
                 </span>
                 <span className="h-0.5 w-12" style={{ background: "rgba(255,255,255,0.4)" }} />
               </div>
@@ -196,7 +196,7 @@ export default async function CaseStudyPage(
                 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl"
                 style={{ fontFamily: "var(--font-montserrat), sans-serif" }}
               >
-                Outcomes that moved the business.
+                What the engagement includes.
               </h2>
             </div>
 

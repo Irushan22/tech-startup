@@ -14,6 +14,8 @@ import {
 } from "../config/siteData";
 
 export default function TestimonialSection() {
+  // Hidden until there are real client quotes to show.
+  if (testimonials.length === 0) return null;
 
   return (
     <section

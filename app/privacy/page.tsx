@@ -86,9 +86,9 @@ export default function PrivacyPage() {
                 5. Third-Party Services
               </h2>
               <p>
-                We may use third-party providers for analytics, hosting, and messaging
-                (for example WhatsApp for inbound enquiries). These providers process
-                data under their own privacy policies.
+                We use third-party providers to host this website and to deliver the
+                enquiries you send through the contact form by email. These providers
+                process data under their own privacy policies.
               </p>
             </section>
 

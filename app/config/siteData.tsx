@@ -56,19 +56,25 @@ export const social = {
 /* ========================================================================== */
 
 /** Public site URL. Set NEXT_PUBLIC_SITE_URL in production (e.g. https://yourdomain.com). */
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000")
+).replace(/\/$/, "");
 
 export const seo = {
-  title: "Skyleys — Web Development & Digital Solutions",
+  title: "Skyleys — Digital Marketing, Web & AI Solutions",
   description:
-    "From custom web apps to enterprise CMS solutions — we craft high-performance digital experiences that drive growth for your business.",
+    "Skyleys is a digital agency for SEO, performance marketing, brand identity, web and app development, and practical AI solutions that help your business grow.",
   keywords: [
+    "digital marketing agency",
+    "SEO",
+    "performance marketing",
+    "brand identity",
     "web development",
-    "digital agency",
-    "web apps",
-    "CMS",
-    "custom software",
+    "app development",
+    "AI solutions",
   ],
 };
 
@@ -111,9 +117,9 @@ export const hero = {
     "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=75",
   imageAlt: "Marketing team collaborating on strategy",
   stats: [
-    { value: 450, suffix: "+", label: "Projects Delivered" },
-    { value: 98, suffix: "%", label: "Success Rate" },
-    { value: 12, suffix: "M+", label: "Revenue Generated" },
+    { value: 8, suffix: "", label: "Core Services" },
+    { value: 14, suffix: "", label: "AI Solutions" },
+    { value: 1, suffix: "", label: "Team, Strategy to Launch" },
   ],
 };
 
@@ -132,7 +138,7 @@ export const about = {
   ],
   values: [
     { title: "Data-Driven Approach", desc: "No guesswork. Just analytics and actionable insights." },
-    { title: "Creative Impact", desc: "Award-winning designs that capture attention." },
+    { title: "Creative Impact", desc: "Design-led work that captures attention." },
     { title: "Transparent ROI", desc: "Clear reporting on every metric that matters." },
     { title: "Dedicated Experts", desc: "A seasoned team fully committed to your success." },
     { title: "Agile Execution", desc: "Rapid iterations to stay ahead of market trends." },
@@ -618,9 +624,9 @@ export type Project = {
   gallery: string[];
 };
 
-export const portfolioEyebrow = "Our Work";
-export const portfolioHeadlinePrefix = "Case Studies that ";
-export const portfolioHeadlineHighlight = "Prove the Process";
+export const portfolioEyebrow = "Sample Work";
+export const portfolioHeadlinePrefix = "Concept Projects that ";
+export const portfolioHeadlineHighlight = "Show Our Process";
 export const portfolioFilters = ["All", "Marketing", "Branding", "Development", "SEO"];
 
 export const projects: Project[] = [
@@ -629,22 +635,22 @@ export const projects: Project[] = [
     title: "FinTech App Launch",
     category: "Marketing",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=75",
-    stats: "+240%",
-    statsLabel: "User Acquisition",
-    tagline: "Zero to 50,000 active users in a single quarter through a precision-engineered launch campaign.",
-    client: "FinTech Innovators",
+    stats: "Concept",
+    statsLabel: "Launch Campaign",
+    tagline: "A concept launch plan for a mobile banking app: segmented paid media, conversion-focused landing pages and clear attribution from day one.",
+    client: "Concept project",
     industry: "Financial Services",
-    timeline: "12 weeks",
-    year: "2025",
+    timeline: "12 weeks (typical)",
+    year: "2026",
     services: ["Performance Marketing", "Brand Strategy", "Landing Page Optimization"],
     challenge:
-      "A pre-launch fintech startup needed to break into a crowded mobile banking market dominated by incumbents with 50x larger ad budgets. They had a strong product but zero brand recognition and a 90-day window to hit ambitious user-acquisition targets ahead of their Series A round.",
+      "A pre-launch fintech app needs to enter a crowded market against incumbents with far larger ad budgets, with little brand recognition and a short window before its next funding milestone.",
     approach:
-      "We led with a tightly segmented Meta and Google Ads strategy targeting three high-intent personas, paired with conversion-optimized landing pages built around a single core promise: 'Banking that pays you back.' Every dollar was tracked end-to-end with a custom attribution dashboard, and we ran weekly creative refreshes to fight ad fatigue.",
+      "We would start with three high-intent audience personas, run tightly segmented Meta and Google campaigns, and build landing pages around one clear promise. Every channel is tracked end to end in a simple attribution dashboard, and creatives are refreshed weekly to fight ad fatigue.",
     results: [
-      { value: "+240%", label: "User Acquisition", description: "vs. internal Q1 target" },
-      { value: "$0.42", label: "Cost Per Install", description: "industry avg: $2.10" },
-      { value: "32%", label: "Activation Rate", description: "from install to first deposit" },
+      { value: "3", label: "Audience Personas", description: "defined in discovery" },
+      { value: "4", label: "Landing Page Variants", description: "tested against each other" },
+      { value: "1", label: "Attribution Dashboard", description: "from first click to first deposit" },
     ],
     gallery: [
       "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?w=1200&q=75",
@@ -657,22 +663,22 @@ export const projects: Project[] = [
     title: "EcoBrand Identity",
     category: "Branding",
     image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=75",
-    stats: "1st",
-    statsLabel: "Award-Winning",
-    tagline: "A complete brand re-engineering that won a Brand New 'Brand of the Year' award.",
-    client: "EcoBrand Global",
+    stats: "Concept",
+    statsLabel: "Brand Identity",
+    tagline: "A concept rebrand for a sustainable goods company: one consistent identity across a growing product range.",
+    client: "Concept project",
     industry: "Sustainable Consumer Goods",
-    timeline: "16 weeks",
-    year: "2024",
+    timeline: "16 weeks (typical)",
+    year: "2026",
     services: ["Brand Strategy", "Visual Identity", "Packaging Design", "Brand Guidelines"],
     challenge:
-      "A 20-year-old sustainable goods company had grown into a portfolio of 40+ products under a fragmented visual identity. Retailers struggled to merchandise the brand, customers couldn't distinguish their products from competitors, and the founders felt the brand no longer represented who they had become.",
+      "A long-established sustainable goods company has grown into dozens of products under a fragmented visual identity. Retailers struggle to merchandise the brand and customers cannot tell the products apart from competitors.",
     approach:
-      "We ran a six-week discovery phase including stakeholder interviews, retail audits, and customer-research workshops. From that we built a new brand archetype, refreshed wordmark, modular packaging system, and a comprehensive guideline document. Every decision was tested against a single benchmark: 'Does this make the planet feel cared for?'",
+      "We would run a discovery phase of stakeholder interviews, retail audits and customer workshops, then build a brand archetype, refreshed wordmark, modular packaging system and a full guideline document. Each decision is tested against one question: does this make the planet feel cared for?",
     results: [
-      { value: "1st", label: "Brand of the Year", description: "Brand New Awards 2024" },
-      { value: "+58%", label: "Brand Recall", description: "post-rebrand consumer study" },
-      { value: "+22%", label: "Retail Sell-Through", description: "first 90 days" },
+      { value: "1", label: "Refreshed Wordmark", description: "with usage rules" },
+      { value: "1", label: "Packaging System", description: "modular across the range" },
+      { value: "1", label: "Brand Guidelines", description: "ready for retailers and partners" },
     ],
     gallery: [
       "https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=75",
@@ -685,22 +691,22 @@ export const projects: Project[] = [
     title: "Global E-Com Scaling",
     category: "SEO",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=75",
-    stats: "$4M+",
-    statsLabel: "Organic Revenue",
-    tagline: "Eight months of technical SEO and content strategy that unlocked $4M in annual organic revenue.",
-    client: "ShopGlobal",
+    stats: "Concept",
+    statsLabel: "Technical SEO",
+    tagline: "A concept SEO programme for a multi-market online store: fix the technical foundations, then grow with content.",
+    client: "Concept project",
     industry: "E-Commerce",
-    timeline: "8 months",
-    year: "2025",
+    timeline: "8 months (typical)",
+    year: "2026",
     services: ["Technical SEO", "Content Strategy", "Internal Linking Architecture"],
     challenge:
-      "An e-commerce brand with 12,000 SKUs across 14 markets was being out-ranked by competitors for nearly every commercial keyword. Their site had crawl issues, duplicate content, hreflang chaos, and no editorial strategy to compete on long-tail commercial intent.",
+      "A large e-commerce catalogue sold in many markets is out-ranked for most commercial keywords because of crawl issues, duplicate content, hreflang errors and no editorial strategy for long-tail searches.",
     approach:
-      "We started with a 200-point technical audit, fixing canonical conflicts, broken hreflang implementations, and slow LCP across category pages. In parallel we built a 100-article editorial calendar mapped to mid-funnel intent and rolled out a programmatic internal-linking system tied to product catalog data.",
+      "We would begin with a full technical audit covering canonicals, hreflang and page speed on category pages. In parallel we build an editorial calendar mapped to buyer intent and an internal-linking system driven by the product catalogue.",
     results: [
-      { value: "$4M+", label: "Annual Organic Revenue", description: "incremental, attributed" },
-      { value: "+187%", label: "Organic Sessions", description: "year over year" },
-      { value: "#1–3", label: "Rankings", description: "for 240 commercial keywords" },
+      { value: "1", label: "Technical Audit", description: "prioritised by impact" },
+      { value: "100", label: "Article Calendar", description: "mapped to buyer intent" },
+      { value: "1", label: "Internal Linking System", description: "tied to the product catalogue" },
     ],
     gallery: [
       "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=1200&q=75",
@@ -713,22 +719,22 @@ export const projects: Project[] = [
     title: "SaaS Platform Redesign",
     category: "Development",
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=75",
-    stats: "-40%",
-    statsLabel: "Bounce Rate",
-    tagline: "Rebuilt the marketing site and onboarding funnel for a mid-market SaaS — bounce rate cut by 40%.",
-    client: "Nova Software",
+    stats: "Concept",
+    statsLabel: "Website Rebuild",
+    tagline: "A concept rebuild of a SaaS marketing site and sign-up flow, focused on speed, clarity and measurement.",
+    client: "Concept project",
     industry: "B2B SaaS",
-    timeline: "10 weeks",
-    year: "2025",
+    timeline: "10 weeks (typical)",
+    year: "2026",
     services: ["Web Development", "UX Research", "Conversion Optimization"],
     challenge:
-      "Nova's marketing site was a five-year-old WordPress build that loaded in 8 seconds, used a generic stock template, and had a sign-up flow with a 73% drop-off rate. Sales blamed marketing; marketing blamed the site. Neither could prove their case without an instrumented experience.",
+      "An ageing marketing site built on a generic template loads slowly and loses many visitors during sign-up. Sales and marketing cannot agree why, because the experience is not instrumented.",
     approach:
-      "We rebuilt the site on Next.js with a custom design system, cut the homepage to a 1.2-second LCP, and redesigned the sign-up flow around a single-screen value proposition with embedded social proof. Every component was instrumented with PostHog so future hypotheses could be tested in days, not months.",
+      "We would rebuild the site on Next.js with a custom design system, optimise load speed, and redesign sign-up around a single-screen value proposition. Key components are instrumented so future ideas can be tested in days, not months.",
     results: [
-      { value: "-40%", label: "Bounce Rate", description: "marketing pages" },
-      { value: "+85%", label: "Sign-Up Conversion", description: "homepage to activated account" },
-      { value: "1.2s", label: "Largest Contentful Paint", description: "down from 8.1s" },
+      { value: "1", label: "Custom Design System", description: "reusable across pages" },
+      { value: "1", label: "Redesigned Sign-Up Flow", description: "single-screen value proposition" },
+      { value: "100%", label: "Instrumented Key Steps", description: "ready for A/B testing" },
     ],
     gallery: [
       "https://images.unsplash.com/photo-1517292987719-0369a794ec0f?w=1200&q=75",
@@ -741,22 +747,22 @@ export const projects: Project[] = [
     title: "Luxury Fashion Campaign",
     category: "Marketing",
     image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&q=75",
-    stats: "3x",
-    statsLabel: "ROAS Growth",
-    tagline: "A spring-collection launch campaign that tripled return-on-ad-spend in a notoriously soft category.",
-    client: "Maison Atelier",
+    stats: "Concept",
+    statsLabel: "Campaign",
+    tagline: "A concept spring-collection campaign for a fashion label, combining creative direction, paid social and influencer partnerships.",
+    client: "Concept project",
     industry: "Luxury Apparel",
-    timeline: "6 weeks",
-    year: "2025",
+    timeline: "6 weeks (typical)",
+    year: "2026",
     services: ["Creative Direction", "Paid Social", "Influencer Strategy"],
     challenge:
-      "A luxury fashion house was launching a spring capsule into a market still recovering from a downturn in discretionary spending. Their previous launch had returned 1.2x ROAS — below the 2x minimum needed to justify the campaign budget to their board.",
+      "A fashion label is launching a seasonal capsule in a cautious market. Its previous launch did not return enough on ad spend to justify the budget, so the next one needs a sharper concept and tighter testing.",
     approach:
-      "We led with a tight creative concept — 'Quiet Luxury' — and built a media plan that paired curated influencer partnerships with a high-frequency Meta retargeting layer. Every creative variant was tested in a head-to-head bracket before being scaled.",
+      "We would lead with one clear creative concept and a media plan that pairs curated influencer partnerships with a retargeting layer on Meta. Every creative variant is tested head to head before it is scaled.",
     results: [
-      { value: "3.1x", label: "Return on Ad Spend", description: "blended across paid channels" },
-      { value: "+412%", label: "Site Sessions", description: "during campaign window" },
-      { value: "82%", label: "Sell-Through", description: "collection at end of cycle" },
+      { value: "1", label: "Creative Concept", description: "with campaign assets" },
+      { value: "3", label: "Channel Layers", description: "influencer, paid social, retargeting" },
+      { value: "1", label: "Test Bracket", description: "for every creative variant" },
     ],
     gallery: [
       "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&q=75",
@@ -769,22 +775,22 @@ export const projects: Project[] = [
     title: "HealthTech Portal",
     category: "Development",
     image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&q=75",
-    stats: "+180%",
-    statsLabel: "Engagement",
-    tagline: "A patient portal that turned a once-a-year touchpoint into a daily engagement habit.",
-    client: "NexaHealth",
+    stats: "Concept",
+    statsLabel: "Web App",
+    tagline: "A concept patient portal designed for older users: accessible, fast on mobile networks and simple to use every day.",
+    client: "Concept project",
     industry: "Digital Health",
-    timeline: "14 weeks",
-    year: "2024",
+    timeline: "14 weeks (typical)",
+    year: "2026",
     services: ["Web Development", "UX Research", "Accessibility Audit"],
     challenge:
-      "NexaHealth's existing patient portal was used by less than 8% of their 200,000 patients. The interface was a third-party white-label product that was clinically dense, inaccessible to older users, and slow on mobile networks — exactly the audience that needed it most.",
+      "A patient portal built on a white-label product is dense, hard for older users to navigate and slow on mobile networks, so few patients use it, including those who would benefit most.",
     approach:
-      "We rebuilt the portal as a Next.js PWA with a senior-friendly UI, full WCAG 2.2 AA compliance, and offline support for medication reminders and appointment cards. Personalization was driven by a small set of opt-in health-goal selections rather than algorithmic complexity.",
+      "We would rebuild it as a Next.js progressive web app with a senior-friendly interface, WCAG 2.2 AA as the target, and offline support for reminders and appointment cards. Personalisation would use a few opt-in goals rather than complex algorithms.",
     results: [
-      { value: "+180%", label: "Daily Active Users", description: "patients aged 60+" },
-      { value: "AA", label: "WCAG 2.2 Compliance", description: "audited by third-party" },
-      { value: "94", label: "Lighthouse Score", description: "on mobile networks" },
+      { value: "AA", label: "WCAG 2.2 Target", description: "accessibility built in from the start" },
+      { value: "1", label: "Offline-Ready App", description: "reminders and appointment cards" },
+      { value: "1", label: "Senior-Friendly UI", description: "tested with older users" },
     ],
     gallery: [
       "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=75",
@@ -810,38 +816,8 @@ export const testimonialsEyebrow = "Client Success";
 export const testimonialsHeadlinePrefix = "Don't Just Take Our ";
 export const testimonialsHeadlineHighlight = "Word For It";
 
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Skyleys didn't just rebuild our website; they re-engineered our entire digital acquisition channel. We saw a 300% increase in qualified leads within the first quarter.",
-    author: "Sarah Jenkins",
-    role: "CMO, FinTech Innovators",
-  },
-  {
-    quote:
-      "The level of strategic depth and technical execution is unmatched. Their SEO and content framework directly contributed to our $4M organic revenue run rate.",
-    author: "Marcus Chen",
-    role: "Founder, EcoBrand Global",
-  },
-  {
-    quote:
-      "A true extension of our internal team. They took the time to understand our complex SaaS product and translated it into messaging that actually converts.",
-    author: "Elena Rodriguez",
-    role: "VP Marketing, Nova Software",
-  },
-  {
-    quote:
-      "Their data-driven approach helped us reduce our CPA by 60% while tripling our conversion rate. The ROI speaks for itself.",
-    author: "David Park",
-    role: "Head of Growth, CloudSync",
-  },
-  {
-    quote:
-      "From brand refresh to performance marketing, Skyleys delivered end-to-end with precision. Our pipeline has never looked healthier.",
-    author: "Amira Hassan",
-    role: "CEO, NexaHealth",
-  },
-];
+/** Add real, permission-approved client quotes here; the Testimonials section appears automatically once there is at least one. */
+export const testimonials: Testimonial[] = [];
 
 /* ========================================================================== */
 /*  CONTACT SECTION                                                           */

@@ -17,19 +17,41 @@ export default function ContactSection() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Opens the visitor's email app with a ready-to-send message to the site's address.
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-    const lines = [
-      `Name: ${formData.name}`,
-      `Email: ${formData.email}`,
-    ];
+  // Sends the enquiry through /api/contact. If email delivery isn't configured or fails,
+  // falls back to opening the visitor's mail app so the message is never lost.
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    const honeypot = (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, website: honeypot }),
+      });
+      if (res.ok) {
+        setStatus("sent");
+        setFormData({ name: "", email: "", company: "", message: "" });
+        return;
+      }
+      if (res.status === 400) {
+        setStatus("error");
+        return;
+      }
+    } catch {
+      /* network error: use the mail-app fallback below */
+    }
+
+    const lines = [`Name: ${formData.name}`, `Email: ${formData.email}`];
     if (formData.company.trim()) lines.push(`Company: ${formData.company}`);
     lines.push(``, formData.message);
-
     const subject = encodeURIComponent(`New enquiry from ${formData.name}`);
     const body = encodeURIComponent(lines.join("\n"));
+    setStatus("idle");
     window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
   };
 
@@ -203,6 +225,15 @@ export default function ContactSection() {
               }}
             >
               <form onSubmit={handleSubmit}>
+                {/* Honeypot – hidden from people, bots tend to fill it */}
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute left-[-9999px] h-0 w-0 opacity-0"
+                />
                 <div className="space-y-5">
                   {/* Name */}
                   <div>
@@ -295,6 +326,7 @@ export default function ContactSection() {
                 {/* Submit Button */}
                 <button
                   type="submit"
+                  disabled={status === "sending"}
                   className="mt-8 relative w-full inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:opacity-90 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
                   style={{
                     background: "var(--btn-on-dark-bg)",
@@ -315,8 +347,16 @@ export default function ContactSection() {
                       d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                     />
                   </svg>
-                  Send Email
+                  {status === "sending" ? "Sending…" : "Send Message"}
                 </button>
+                <div role="status" aria-live="polite" className="mt-4 text-sm">
+                  {status === "sent" && (
+                    <p className="text-white/80">Thank you — your message has been sent. We&apos;ll reply by email soon.</p>
+                  )}
+                  {status === "error" && (
+                    <p className="text-red-300">Please check your details and try again.</p>
+                  )}
+                </div>
               </form>
             </div>
           </div>
