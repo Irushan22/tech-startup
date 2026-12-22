@@ -422,7 +422,7 @@ export default function WorkflowScene() {
 
       {/* Detail card for the active step */}
       <div
-        className="absolute bottom-6 right-8 w-[280px] p-5 text-white"
+        className="absolute bottom-6 right-8 w-[240px] p-4 text-white"
         style={{
           background: "linear-gradient(160deg, rgba(42,90,140,0.55), rgba(15,31,46,0.75))",
           border: "1px solid rgba(255,255,255,0.14)",
@@ -435,23 +435,23 @@ export default function WorkflowScene() {
       >
         <div key={active} className="workflow-fade">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color: "#a8d0f7" }}>
+            <span className="text-[9px] font-bold uppercase tracking-[0.18em]" style={{ color: "#a8d0f7" }}>
               Step {String(active + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
             </span>
             <span
-              className="px-2 py-0.5 text-[10px] font-semibold"
+              className="px-2 py-0.5 text-[9px] font-semibold"
               style={{ background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.8)" }}
             >
               {step.duration}
             </span>
           </div>
 
-          <h3 className="mt-3 text-lg font-extrabold leading-tight">{step.title}</h3>
+          <h3 className="mt-2 text-[15px] font-extrabold leading-tight">{step.title}</h3>
 
-          <ul className="mt-2.5 space-y-1.5">
+          <ul className="mt-2 space-y-1">
             {step.points.map((pt) => (
-              <li key={pt} className="flex items-start gap-2 text-[12.5px] leading-snug text-white/80">
-                <svg aria-hidden viewBox="0 0 24 24" className="mt-0.5 h-3.5 w-3.5 shrink-0" fill="none" stroke="#7db4ee" strokeWidth={3}>
+              <li key={pt} className="flex items-start gap-1.5 text-[11px] leading-snug text-white/80">
+                <svg aria-hidden viewBox="0 0 24 24" className="mt-0.5 h-3 w-3 shrink-0" fill="none" stroke="#7db4ee" strokeWidth={3}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 12.5l4.5 4.5L19 7.5" />
                 </svg>
                 {pt}
@@ -461,17 +461,17 @@ export default function WorkflowScene() {
 
           <a
             href={step.href}
-            className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-bold text-white transition-colors hover:text-[#a8d0f7]"
+            className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-white transition-colors hover:text-[#a8d0f7]"
           >
             {step.linkLabel}
-            <svg aria-hidden className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <svg aria-hidden className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </a>
         </div>
 
         {/* Step dots + play/pause */}
-        <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3.5">
+        <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5">
           <div className="flex items-center gap-1.5">
             {STEPS.map((s, i) => (
               <button
@@ -482,7 +482,7 @@ export default function WorkflowScene() {
                 aria-current={i === active ? "step" : undefined}
                 className="h-1.5 cursor-pointer rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                 style={{
-                  width: i === active ? 22 : 6,
+                  width: i === active ? 18 : 5,
                   background: i === active ? "#ffffff" : "rgba(255,255,255,0.3)",
                 }}
               />
@@ -492,14 +492,14 @@ export default function WorkflowScene() {
             type="button"
             onClick={togglePlay}
             aria-label={pinned ? "Play workflow animation" : "Pause workflow animation"}
-            className="flex h-7 w-7 cursor-pointer items-center justify-center text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            className="flex h-6 w-6 cursor-pointer items-center justify-center text-white/70 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
           >
             {pinned ? (
-              <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
+              <svg aria-hidden viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor">
                 <path d="M7 5v14l12-7z" />
               </svg>
             ) : (
-              <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor">
+              <svg aria-hidden viewBox="0 0 24 24" className="h-3 w-3" fill="currentColor">
                 <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
               </svg>
             )}
