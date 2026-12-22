@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import Image from "next/image";
+import WorkflowScene from "./WorkflowScene";
+import { WorkflowIcon } from "./WorkflowIcons";
 import { hero } from "../config/siteData";
 
 function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number, duration?: number, suffix?: string }) {
@@ -43,7 +44,7 @@ function AnimatedCounter({ end, duration = 2000, suffix = "" }: { end: number, d
 export default function HeroSection() {
   return (
     <section
-      className="relative h-screen overflow-hidden flex items-center bg-white"
+      className="relative min-h-screen lg:h-screen overflow-hidden flex items-center bg-white"
       style={{
         fontFamily: "var(--font-raleway), sans-serif",
       }}
@@ -53,7 +54,7 @@ export default function HeroSection() {
       <div className="relative z-10 flex h-full w-full">
 
         {/* Left — Copy (50% width) */}
-        <div className="flex w-full lg:w-[55%] flex-col justify-center px-6 lg:px-16 xl:px-24 pt-16">
+        <div className="flex w-full lg:w-[55%] flex-col justify-center px-6 lg:px-16 xl:px-24 pt-28 pb-20 lg:pt-16 lg:pb-0">
           
           <div className="flex flex-col items-start text-left max-w-xl">
             {/* Headline */}
@@ -124,31 +125,67 @@ export default function HeroSection() {
               {hero.secondaryCta.label}
             </a>
           </div>
+
+            {/* Workflow strip — mobile/tablet stand-in for the 3D scene */}
+            <div className="mt-12 w-full lg:hidden">
+              <p
+                className="text-[11px] font-bold uppercase tracking-[0.2em]"
+                style={{ color: "var(--brand-blue-light)" }}
+              >
+                How we work
+              </p>
+              <ol className="relative mt-4 grid grid-cols-4 gap-2">
+                <span
+                  aria-hidden
+                  className="absolute left-[12.5%] right-[12.5%] top-[22px] h-px"
+                  style={{ background: "var(--border-subtle)" }}
+                />
+                {hero.workflow.map((step, i) => (
+                  <li key={step.title} className="relative flex flex-col items-center text-center">
+                    <span
+                      className="workflow-strip-step flex h-11 w-11 items-center justify-center rounded-full"
+                      style={{
+                        background: "#ffffff",
+                        color: "var(--brand-navy)",
+                        border: "1px solid var(--border-subtle)",
+                        animationDelay: `${i * 2}s`,
+                      }}
+                    >
+                      <WorkflowIcon name={step.icon} className="h-5 w-5" />
+                    </span>
+                    <span
+                      className="mt-2 text-[11px] font-bold leading-tight sm:text-xs"
+                      style={{ color: "var(--brand-navy-dark)" }}
+                    >
+                      {step.title}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
 
-        {/* Right — Full Height Image */}
+        {/* Right — 3D Workflow */}
         <div 
           className="absolute right-0 top-0 bottom-0 z-0 hidden lg:block w-[55%]"
           style={{
             clipPath: "polygon(140px 0, 100% 0, 100% 100%, 0 100%)",
           }}
         >
-          {/* Main image optimized with next/image */}
-          <Image
-            src={hero.image}
-            alt={hero.imageAlt}
-            fill
-            className="object-cover"
-            priority /* load hero images immediately */
-          />
-          
+          {/* Navy backdrop with soft glow behind the 3D scene */}
           <div
-            className="absolute inset-0 z-10"
+            className="absolute inset-0"
             style={{
-              background: "linear-gradient(to left, transparent 0%, rgba(26,58,92,0.8) 100%)",
+              background:
+                "radial-gradient(circle at 62% 42%, #2a5a8c 0%, var(--brand-navy) 42%, var(--brand-navy-dark) 100%)",
             }}
           />
+
+          {/* Interactive 3D service workflow (sits between navbar and stats bar) */}
+          <div className="absolute inset-x-0 top-16 bottom-28 z-10 pl-[140px]">
+            <WorkflowScene />
+          </div>
 
           {/* Bottom Stats Bar */}
           <div

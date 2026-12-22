@@ -104,3 +104,35 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(26, 58, 92, 0.5);
 }
+
+/* Hero 3D workflow — dashed connector flowing toward the next step */
+@keyframes workflow-dash-flow {
+  to { background-position: 16px 0; }
+}
+.workflow-dash {
+  animation: workflow-dash-flow 0.8s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-dash { animation: none; }
+}
+
+/* Hero workflow — detail card content fade when the step changes */
+@keyframes workflow-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.workflow-fade {
+  animation: workflow-fade-in 0.45s ease-out both;
+}
+
+/* Hero workflow (mobile) — highlight travels along the steps */
+@keyframes workflow-strip-glow {
+  0%, 20% { background: var(--brand-navy); color: #fff; box-shadow: 0 6px 16px rgba(26,58,92,0.35); }
+  25%, 100% { background: #fff; color: var(--brand-navy); box-shadow: none; }
+}
+.workflow-strip-step {
+  animation: workflow-strip-glow 8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .workflow-fade, .workflow-strip-step { animation: none; }
+}

@@ -116,6 +116,45 @@ export const hero = {
   image:
     "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=75",
   imageAlt: "Marketing team collaborating on strategy",
+  /** Steps shown in the 3D workflow on the hero's right side (left → right). */
+  workflow: [
+    {
+      title: "Idea",
+      description: "Discovery & strategy",
+      icon: "idea",
+      duration: "~1 week",
+      points: ["Goals, audience & competitor research", "Channel and campaign strategy", "Clear KPIs from day one"],
+      href: "/#about",
+      linkLabel: "How we think",
+    },
+    {
+      title: "AI Agents",
+      description: "AI agents built for you",
+      icon: "agent",
+      duration: "1–3 weeks",
+      points: ["Custom AI agents for content & outreach", "Automations wired into your tools", "Trained on your brand voice"],
+      href: "/#ai-solutions",
+      linkLabel: "See AI solutions",
+    },
+    {
+      title: "Manual Review",
+      description: "Human quality check",
+      icon: "review",
+      duration: "Ongoing",
+      points: ["Every output checked by our team", "Brand, tone & accuracy review", "Approve before anything goes live"],
+      href: "/#services",
+      linkLabel: "Our process",
+    },
+    {
+      title: "Marketing",
+      description: "Launch & growth",
+      icon: "marketing",
+      duration: "Continuous",
+      points: ["Multi-channel campaign launch", "Live performance tracking", "Optimise for measurable growth"],
+      href: "/#portfolio",
+      linkLabel: "See results",
+    },
+  ] as const,
   stats: [
     { value: 8, suffix: "", label: "Core Services" },
     { value: 14, suffix: "", label: "AI Solutions" },
