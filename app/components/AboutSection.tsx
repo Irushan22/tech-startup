@@ -1,10 +1,12 @@
 "use client";
 
+import { about } from "../config/siteData";
+
 export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative flex items-center bg-[#f8fafc] min-h-[calc(100vh-88px)] overflow-hidden pt-20 pb-20"
+      className="relative flex items-center bg-surface-soft min-h-[calc(100vh-88px)] overflow-hidden pt-20 pb-20"
       style={{
         fontFamily: "var(--font-raleway), sans-serif",
       }}
@@ -14,31 +16,17 @@ export default function AboutSection() {
         className="pointer-events-none absolute inset-0 opacity-[0.02]"
         style={{
           backgroundImage:
-            "linear-gradient(#1a3a5c 1px, transparent 1px), linear-gradient(90deg, #1a3a5c 1px, transparent 1px)",
+            "linear-gradient(var(--brand-navy) 1px, transparent 1px), linear-gradient(90deg, var(--brand-navy) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
         }}
       />
-      {/* <div
-        className="pointer-events-none absolute right-0 top-0 bottom-0 w-[10%] opacity-5"
-        style={{
-          background: "#1a3a5c",
-          clipPath: "polygon(100% 0, 100% 100%, 0 100%)",
-        }}
-      /> */}
 
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center gap-16 px-6 lg:flex-row lg:items-center lg:gap-20 lg:px-8">
         
         {/* Left — Core Values (Moved from right side) */}
         <div className="flex w-full lg:w-1/2 flex-col justify-center">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 w-full max-w-2xl">
-            {[
-              { title: "Data-Driven Approach", desc: "No guesswork. Just analytics and actionable insights." },
-              { title: "Creative Impact", desc: "Award-winning designs that capture attention." },
-              { title: "Transparent ROI", desc: "Clear reporting on every metric that matters." },
-              { title: "Dedicated Experts", desc: "A seasoned team fully committed to your success." },
-              { title: "Agile Execution", desc: "Rapid iterations to stay ahead of market trends." },
-              { title: "Global Reach", desc: "Strategies designed to scale across localized markets." },
-            ].map((feature, i) => (
+            {about.values.map((feature, i) => (
               <div key={i} className="flex gap-4 items-start text-left">
                 <div 
                   className="flex h-12 w-12 shrink-0 items-center justify-center"
@@ -47,12 +35,12 @@ export default function AboutSection() {
                     clipPath: "polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%)",
                   }}
                 >
-                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="#1a3a5c" strokeWidth={2.5}>
+                  <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="var(--brand-navy)" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-bold text-lg mb-2" style={{ color: "#0f1f2e", fontFamily: "var(--font-montserrat), sans-serif" }}>{feature.title}</h3>
+                  <h3 className="font-bold text-lg mb-2" style={{ color: "var(--brand-navy-dark)", fontFamily: "var(--font-montserrat), sans-serif" }}>{feature.title}</h3>
                   <p className="text-sm text-gray-600 leading-relaxed font-medium">{feature.desc}</p>
                 </div>
               </div>
@@ -65,28 +53,27 @@ export default function AboutSection() {
           
           {/* Section Subheading */}
           <div className="mb-3 flex items-center gap-4">
-            <span className="h-0.5 w-12" style={{ background: "#2a5a8c" }} />
-            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#2a5a8c" }}>
-              About Us
+            <span className="h-0.5 w-12" style={{ background: "var(--brand-blue)" }} />
+            <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--brand-blue)" }}>
+              {about.eyebrow}
             </span>
           </div>
 
           {/* Headline */}
           <h2
             className="text-3xl font-extrabold leading-tight sm:text-4xl"
-            style={{ color: "#0f1f2e", fontFamily: "var(--font-montserrat), sans-serif" }}
+            style={{ color: "var(--brand-navy-dark)", fontFamily: "var(--font-montserrat), sans-serif" }}
           >
-            We don’t just build campaigns.<br/><br className="lg:hidden"/>
-            We build <span style={{ color: "#1a3a5c" }}>brands.</span>
+            {about.headlineLine1}<br/><br className="lg:hidden"/>
+            {about.headlineLine2Prefix} <span style={{ color: "var(--brand-navy)" }}>{about.headlineHighlight}</span>
           </h2>
 
           {/* Description */}
-          <p className="mt-8 mb-6 text-lg leading-relaxed text-[#4a5e72]">
-            Based at the intersection of creativity and data, SKYLIS is a full-service digital marketing agency dedicated to empowering businesses. We understand that in today's saturated digital landscape, generalized strategies fall flat. 
-          </p>
-          <p className="mb-2 text-lg leading-relaxed text-[#4a5e72]">
-            That’s why we craft bespoke, laser-focused solutions tailored precisely to your brand’s DNA and your audience’s behavior. From technical SEO frameworks to immersive content campaigns, we engineer growth systems that scale.
-          </p>
+          {about.paragraphs.map((p, i) => (
+            <p key={i} className={`text-lg leading-relaxed text-text-secondary ${i === 0 ? "mt-8 mb-6" : "mb-2"}`}>
+              {p}
+            </p>
+          ))}
 
         </div>
       </div>

@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Raleway } from "next/font/google";
+import { Inter, Raleway, Montserrat } from "next/font/google";
+import { seo, brand, siteUrl } from "./config/siteData";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -21,17 +16,31 @@ const raleway = Raleway({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 export const metadata: Metadata = {
-  title: "SKYLIS — Web Development & Digital Solutions",
-  description:
-    "From custom web apps to enterprise CMS solutions — we craft high-performance digital experiences that drive growth for your business.",
-  keywords: [
-    "web development",
-    "digital agency",
-    "web apps",
-    "CMS",
-    "custom software",
-  ],
+  title: seo.title,
+  description: seo.description,
+  keywords: seo.keywords,
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: brand.name,
+    title: seo.title,
+    description: seo.description,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.title,
+    description: seo.description,
+  },
 };
 
 export default function RootLayout({
@@ -41,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${jetbrainsMono.variable} ${raleway.variable}`} suppressHydrationWarning>
+      <body className={`${inter.variable} ${raleway.variable} ${montserrat.variable}`} suppressHydrationWarning>
         {children}
       </body>
     </html>

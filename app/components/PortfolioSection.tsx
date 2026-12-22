@@ -3,56 +3,17 @@
 import { useState } from "react";
 
 import Image from "next/image";
+import Link from "next/link";
+import {
+  projects,
+  portfolioFilters,
+  portfolioEyebrow,
+  portfolioHeadlinePrefix,
+  portfolioHeadlineHighlight,
+} from "../config/siteData";
 
 export default function PortfolioSection() {
   const [activeFilter, setActiveFilter] = useState("All");
-
-  const filters = ["All", "Marketing", "Branding", "Development", "SEO"];
-
-  const projects = [
-    {
-      title: "FinTech App Launch",
-      category: "Marketing",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
-      stats: "+240%",
-      statsLabel: "User Acquisition",
-    },
-    {
-      title: "EcoBrand Identity",
-      category: "Branding",
-      image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80",
-      stats: "1st",
-      statsLabel: "Award-Winning",
-    },
-    {
-      title: "Global E-Com Scaling",
-      category: "SEO",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
-      stats: "$4M+",
-      statsLabel: "Organic Revenue",
-    },
-    {
-      title: "SaaS Platform Redesign",
-      category: "Development",
-      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80",
-      stats: "-40%",
-      statsLabel: "Bounce Rate",
-    },
-    {
-      title: "Luxury Fashion Campaign",
-      category: "Marketing",
-      image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80",
-      stats: "3x",
-      statsLabel: "ROAS Growth",
-    },
-    {
-      title: "HealthTech Portal",
-      category: "Development",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
-      stats: "+180%",
-      statsLabel: "Engagement",
-    },
-  ];
 
   const filteredProjects = activeFilter === "All"
     ? projects
@@ -61,7 +22,7 @@ export default function PortfolioSection() {
   return (
     <section
       id="portfolio"
-      className="relative bg-[#f8fafc] overflow-hidden py-20"
+      className="relative bg-surface-soft overflow-hidden py-20"
       style={{
         fontFamily: "var(--font-raleway), sans-serif",
       }}
@@ -72,29 +33,29 @@ export default function PortfolioSection() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14">
           <div>
             <div className="mb-3 flex items-center gap-4">
-              <span className="h-0.5 w-12" style={{ background: "#2a5a8c" }} />
-              <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "#2a5a8c" }}>
-                Our Work
+              <span className="h-0.5 w-12" style={{ background: "var(--brand-blue)" }} />
+              <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--brand-blue)" }}>
+                {portfolioEyebrow}
               </span>
             </div>
             <h2
               className="text-3xl font-extrabold leading-tight sm:text-4xl"
-              style={{ color: "#0f1f2e", fontFamily: "var(--font-montserrat), sans-serif" }}
+              style={{ color: "var(--brand-navy-dark)", fontFamily: "var(--font-montserrat), sans-serif" }}
             >
-              Case Studies that <span style={{ color: "#1a3a5c" }}>Prove the Process</span>
+              {portfolioHeadlinePrefix}<span style={{ color: "var(--brand-navy)" }}>{portfolioHeadlineHighlight}</span>
             </h2>
           </div>
 
           {/* Filter Tabs */}
           <div className="flex flex-wrap items-center gap-2 mt-6 md:mt-0">
-            {filters.map((f) => (
+            {portfolioFilters.map((f) => (
               <button
                 key={f}
                 onClick={() => setActiveFilter(f)}
                 className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer ${
                   activeFilter === f
-                    ? "bg-[#1a3a5c] text-white"
-                    : "bg-transparent text-[#1a3a5c]/60 hover:text-[#1a3a5c] border border-[#1a3a5c]/15 hover:border-[#1a3a5c]/40"
+                    ? "bg-brand-navy text-white"
+                    : "bg-transparent text-brand-navy/60 hover:text-brand-navy border border-brand-navy/15 hover:border-brand-navy/40"
                 }`}
               >
                 {f}
@@ -105,10 +66,11 @@ export default function PortfolioSection() {
 
         {/* Portfolio Grid – 3 cols, no gaps */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-[220px]">
-          {filteredProjects.map((project, i) => (
-            <div
-              key={project.title}
-              className="group relative overflow-hidden cursor-pointer transition-all duration-500"
+          {filteredProjects.map((project) => (
+            <Link
+              key={project.slug}
+              href={`/case-studies/${project.slug}`}
+              className="group relative overflow-hidden cursor-pointer transition-all duration-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
             >
               {/* Image */}
               <Image
@@ -161,14 +123,14 @@ export default function PortfolioSection() {
                   </div>
 
                   {/* Arrow */}
-                  <div className="flex h-9 w-9 items-center justify-center bg-white text-[#1a3a5c]">
+                  <div className="flex h-9 w-9 items-center justify-center bg-white text-brand-navy">
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                     </svg>
                   </div>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -176,10 +138,14 @@ export default function PortfolioSection() {
         <div className="mt-16 flex justify-center">
           <a
             href="#portfolio"
-            className="inline-flex items-center justify-center gap-2 bg-[#1a3a5c] px-8 py-4 text-sm font-bold tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#0f1f2e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1a3a5c] focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 text-sm font-bold tracking-wider transition-all duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
             style={{
+              background: "var(--btn-primary-bg)",
+              color: "var(--btn-primary-text)",
               clipPath: "polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%)",
             }}
+            onMouseEnter={(e) => { e.currentTarget.style.background = "var(--btn-primary-bg-hover)"; }}
+            onMouseLeave={(e) => { e.currentTarget.style.background = "var(--btn-primary-bg)"; }}
           >
             VIEW ALL PROJECTS
             <svg
